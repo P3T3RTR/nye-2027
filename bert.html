@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bert, just vote</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c9202f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700&display=swap">
+<style>
+/* One question at a time, for one friend. Votes land in the same party as the main site. */
+:root{color-scheme:light;--red:#c9202f;--ink:#2f0819;--cheese:#ffc72e;--cream:#fff3e8;--head:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--cream);font:500 18px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(12px,4vw,60px);align-items:center;max-width:1120px;margin:auto;padding:24px max(20px,4vw)}
+#guard{width:100%;max-height:82vh;display:block}#guard.no{animation:no .45s}@keyframes no{25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}}
+#say{background:#fff;color:var(--ink);border-radius:22px;padding:12px 20px;font-weight:700;width:max-content;max-width:100%;margin-bottom:22px;position:relative}#say::after{content:"";position:absolute;left:-10px;top:18px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+h1{font:400 clamp(38px,6vw,68px)/1 var(--head);margin:0 0 22px;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+button,input{font:inherit}button{cursor:pointer;border:0;color:var(--ink)}
+.v{position:relative;display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;min-height:64px;align-items:center;padding:12px 24px;margin-bottom:12px;border-radius:22px;background:var(--cream);font-weight:700;font-size:21px;box-shadow:0 5px 0 #7a0f1b;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.v>*{position:relative}.v span{overflow-wrap:anywhere}.v:hover{background:#fff;transform:translateY(-2px);box-shadow:0 7px 0 #7a0f1b}.v:active{transform:translateY(4px);box-shadow:0 1px 0 #7a0f1b}.v[aria-pressed=true]{background:var(--cheese)}
+:focus-visible{outline:4px solid var(--cheese);outline-offset:3px}
+form{display:flex;gap:12px;flex-wrap:wrap}input{width:170px;min-height:64px;border-radius:22px;border:0;padding:0 22px;font-size:28px;letter-spacing:.3em;color:var(--ink);background:#fff}form .v{width:auto;background:var(--cheese);margin:0}
+#err{font-weight:700;margin:12px 0 0}#foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:18px;font-weight:700}#foot button{background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:44px;padding:0}
+#skip{display:inline-block;transition:transform .18s}
+.res{margin:0 0 14px;font-weight:700}.res b{font-weight:700;color:var(--cheese)}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;padding-top:12px}#guard{height:32vh}#say::after{left:50%;top:-10px;border:10px solid transparent;border-bottom-color:#fff;border-top:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<svg id="guard" viewBox="50 0 430 560" role="img" aria-label="A strict nutcracker holding a sign that says vote">
+  <ellipse cx="200" cy="540" rx="150" ry="16" fill="#7a0f1b"/>
+  <g stroke="#2f0819" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M312 520L342 190" stroke="#e9b872" stroke-width="16"/><path d="M312 520L342 190" fill="none" stroke-width="3" opacity=".35"/>
+    <path d="M145 400h52v110h-66q0-20 14-24zM203 400h52v86q14 4 14 24h-66z" fill="#fff3e8"/><path d="M131 510q0-20 14-24h52v24zM203 510v-24h52q14 4 14 24z" fill="#2f0819"/>
+    <path d="M128 262q72-26 144 0l10 142q-82 22-164 0z" fill="#24407c"/><path d="M120 362q80 20 160 0l2 24q-82 22-164 0z" fill="#ffc72e"/><path d="M200 252v110" fill="none"/><path d="M160 290h80M158 322h84" stroke="#ffc72e" stroke-width="9"/>
+    <path d="M130 268q-46 20-46 74 0 34 24 52l24-22q-14-14-8-40z" fill="#24407c"/><circle cx="116" cy="392" r="19" fill="#ffd3b0"/>
+    <path d="M270 268q40 10 48 52l-26 14q-10-22-30-26z" fill="#24407c"/><circle cx="326" cy="334" r="20" fill="#ffd3b0"/>
+    <path d="M104 262q24-22 54 0zM242 262q30-22 54 0z" fill="#ffc72e"/>
+    <path d="M136 142h128v72q0 48-64 48t-64-48z" fill="#ffd3b0"/><path d="M144 208q56-22 112 0l-8 50q-48 34-96 0z" fill="#fff"/><path d="M172 214h56v22h-56z" fill="#fff"/><path d="M186 214v22M200 214v22M214 214v22" stroke-width="4"/><path d="M150 206q24-22 50-6 26-16 50 6-26 12-50 0-24 12-50 0z" fill="#2f0819"/>
+    <path d="M192 176q8 22 16 0z" fill="#f2a27c"/><path d="M148 148l38 16M252 148l-38 16" stroke-width="11"/>
+    <circle cx="170" cy="176" r="13" fill="#fff" stroke-width="5"/><circle cx="230" cy="176" r="13" fill="#fff" stroke-width="5"/>
+    <path d="M140 144q-14-96 60-100 74 4 60 100-60-20-120 0z" fill="#2f0819"/><path d="M138 142q62-22 124 0l-2 18q-60-20-120 0z" fill="#ffc72e"/><circle cx="200" cy="96" r="15" fill="#ffc72e"/><path d="M200 44V20" stroke="#fff" stroke-width="14"/>
+  </g>
+  <g id="eyes"><circle cx="170" cy="177" r="6" fill="#2f0819"/><circle cx="230" cy="177" r="6" fill="#2f0819"/></g>
+  <g transform="translate(36 -34) rotate(4 312 190)"><rect x="236" y="130" width="160" height="112" rx="18" fill="#ffc72e" stroke="#2f0819" stroke-width="7"/><text x="316" y="204" text-anchor="middle" fill="#2f0819" style="font:400 50px var(--head)">Vote</text></g>
+</svg>
+<section><div id="say" role="status" aria-live="polite">Hands where I can see them, Bert.</div><div id="q"></div></section>
+</main>
+<script>
+{
+const URL_ = 'https://etxzzfvxhqorojrqohbh.supabase.co', KEY = 'sb_publishable_I4InQ42-4vlizc6KOZLbPQ_b9Dcdvm1', NAME = 'Bert';
+const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+const code = location.hash.match(/^#p=([a-z0-9]{8,64})$/)?.[1] || get('bert:code') || ''; if (code) set('bert:code', code);
+let token = get('bert:' + code), S = {rev:0, guests:[], docs:[]}, at = 0, tries = 0, busy = false, started = Date.now(), shown = '';
+const NAG = ['No. Vote.', 'That is not a button, Bert.', 'Nice try. Pick one.', 'There is nothing there. I checked.', 'The buttons, Bert. The big ones.', 'I can do this all night.', 'Everyone else managed this.', 'Still not a vote.'];
+const ERR = {pin:'Four digits, Bert.', wrongpin:'That is not your PIN. The host can reset it.', locked:'Too many guesses. Wait 15 minutes.', noparty:'This link does not work. Ask the host for a new one.', full:'The guest list is full.', gone:'That choice was just removed.', offline:'No connection. Try again in a moment.'};
+const api = async (fn, a) => { try { const r = await fetch(URL_ + '/rest/v1/rpc/nye_' + fn, {method:'POST', headers:{'content-type':'application/json', apikey:KEY}, body:JSON.stringify(a)}); return r.ok ? await r.json() : {error:'offline'}; } catch { return {error:'offline'}; } };
+const say = t => { $('#say').textContent = t; };
+const me = () => token && S.guests.find(g => g.name.toLowerCase() === NAME.toLowerCase());
+async function pull(force) { const r = await api('pull', {p_code:code, p_since:force ? 0 : S.rev}); if (r.error) { if (r.error === 'noparty' || !S.rev) say(ERR[r.error] || ERR.offline); return; } if (r.docs) { const first = !S.rev; S = r; if ((first || force === 'in') && me()) resume(); draw(); } }
+function resume() { const Q = questions(), i = Q.findIndex(q => !q.mine); at = i < 0 ? Q.length : i; if (i < 0) say('All done already. Suspicious, but fine.'); }
+// His dinner and drinks come first, then every open question in the party that has something to choose.
+function questions() { const m = me(), p = m?.profile || {}, of = k => S.docs.filter(d => d.kind === k);
+  const own = (q, key, opts, now) => ({id:key, q, mine:p.asked?.includes?.(key) ? now : null, opts:opts.map(([id, text, val]) => ({id, text, go:() => api('profile', {p_token:token, p_profile:{...p, asked:[...new Set([...(Array.isArray(p.asked) ? p.asked : []), key])], [key]:val}})}))});
+  const d = Array.isArray(p.drinks) ? p.drinks[0] || 'none' : 'none';
+  return [own('What are you eating?', 'eats', [['raclette', 'Raclette', 'raclette'], ['gourmet', 'Gourmet', 'gourmet'], ['both', 'Both', 'both']], p.eats), own('And drinking?', 'drinks', [['beer', 'Beer', ['beer']], ['wine', 'Wine', ['wine']], ['bubbles', 'Bubbles', ['bubbles']], ['spirits', 'Something strong', ['spirits']], ['none', 'No alcohol', []]], d),
+    ...of('poll').filter(q => q.data.type !== 'idea').map(q => { const vs = of('vote').filter(v => v.data.poll === q.id), mine = vs.find(v => v.owner === m?.id)?.data.opt; return {id:q.id, q:q.data.q, mine, poll:true, opts:of('opt').filter(o => o.data.poll === q.id).map(o => ({id:o.id, text:o.data.text, n:vs.filter(v => v.data.opt === o.id).length, go:() => o.id === mine ? {ok:1} : api('vote', {p_token:token, p_poll:q.id, p_opt:o.id})}))}; }).filter(q => q.opts.length)]; }
+function draw() { let h; const Q = questions();
+  if (!code) { say('No invite, no vote.'); h = '<h1>You need the full link</h1><p>Ask the host to send it again.</p>'; }
+  else if (!S.rev) h = '<h1>One moment</h1>';
+  else if (!me()) h = `<h1>Bert, just vote</h1><form><input id="pin" type="password" inputmode="numeric" maxlength="4" aria-label="Your 4-digit PIN" autocomplete="off"><button class="v">Start voting</button></form><p id="err" role="alert"></p><p>${S.guests.some(g => g.name.toLowerCase() === NAME.toLowerCase()) ? 'Type your 4-digit PIN.' : 'Make up a 4-digit PIN. Remember it this time.'}</p>`;
+  else if (at < Q.length) { const q = Q[at]; h = `<h1>${esc(q.q)}</h1>${q.opts.map((o, i) => `<button class="v" data-o="${i}" aria-pressed="${q.mine === o.id}"><span>${esc(o.text)}</span>${q.poll ? `<span>${o.n}</span>` : ''}</button>`).join('')}<div id="foot"><span>Question ${at + 1} of ${Q.length}</span>${at ? '<button data-back>Previous</button>' : ''}<button id="skip" data-skip>Skip</button></div>`; }
+  else h = `<h1>Bert voted</h1>${Q.map(q => `<p class="res">${esc(q.q)} <b>${esc(q.opts.find(o => o.id === q.mine)?.text || 'no answer')}</b></p>`).join('')}<div id="foot"><span>${tries ? `Attempts to mess around: ${tries}` : 'Not one attempt to mess around'}</span><button data-again>Change an answer</button></div>`;
+  if (h !== shown) { const pin = $('#pin')?.value; $('#q').innerHTML = shown = h; if (pin && $('#pin')) $('#pin').value = pin; } }
+function nag() { say(NAG[tries++ % NAG.length]); const g = $('#guard'); g.classList.remove('no'); g.getBoundingClientRect(); g.classList.add('no'); }
+document.addEventListener('submit', async e => { e.preventDefault(); if (busy) return; const pin = $('#pin').value, bad = r => { $('#err').textContent = ERR[r.error] || 'That did not work. Try again.'; }; if (!/^\d{4}$/.test(pin)) return bad({error:'pin'}); busy = true;
+  let r = await api('login', {p_code:code, p_name:NAME, p_pin:pin}); if (r.error === 'noguest') r = await api('join', {p_code:code, p_name:NAME, p_pin:pin, p_profile:{in:true, eats:'both', drinks:['beer']}}); busy = false; if (r.error) return bad(r);
+  token = r.token; set('bert:' + code, token); started = Date.now(); say('Good. Now pick one.'); await pull('in'); });
+document.addEventListener('click', async e => { const b = e.target.closest('button'), Q = questions();
+  if (b?.dataset.o) { if (busy) return; busy = true; const r = await Q[at].opts[b.dataset.o].go(); busy = false; if (r.error === 'auth') { token = null; set('bert:' + code, null); draw(); return say('Logged out. PIN, please.'); } if (r.error) return say(ERR[r.error] || 'That did not work. Try again.'); at++; const s = Math.round((Date.now() - started) / 1000); say(at < Q.length ? ['Correct. Next.', 'See? Easy.', 'Proud of you.', 'Keep going.'][at % 4] : `Done in ${s} seconds. You may go.`); await pull(true); return draw(); }
+  if (b?.dataset.back !== undefined) { at--; return draw(); } if (b?.dataset.again !== undefined) { at = 0; started = Date.now(); say('Fine. One more round.'); return draw(); }
+  if (b?.dataset.skip !== undefined) { nag(); say('Skipping is not a feature, Bert.'); b.style.transform = `translate(${Math.random() * 120 - 30}px,${Math.random() * 40 - 10}px) rotate(${Math.random() * 30 - 15}deg)`; return; }
+  if (!b && !e.target.closest('input,form')) nag(); });
+document.addEventListener('pointermove', e => { const r = $('#guard').getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height * .32, d = Math.hypot(x, y) || 1; $('#eyes').setAttribute('transform', `translate(${x / d * 6} ${y / d * 6})`); });
+draw(); if (code) { pull(); setInterval(() => { if (!document.hidden && !busy) pull(); }, 4000); }
+}
+</script>
+</body>
+</html>
