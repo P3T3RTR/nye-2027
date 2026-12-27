@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Melt into 2027</title>
+<meta name="claude:search" content="A New Year's Eve potluck planner with an illustrated dinner table seen from above. Friends take a seat, choose raclette or gourmet, say what they will bring, and vote on dessert and other open questions. Shopping amounts are worked out from the answers. Wine red, tablecloth pink and cheese yellow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d0b22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d0b22'/%3E%3Cpath d='M5 10h22v7c0 3-4 3-4 0 0-2-3-2-3 0v6c0 3-4 3-4 0v-5c0-2-3-2-3 0v2c0 3-4 3-4 0v-3c0-2-4-1-4-3z' fill='%23ffc72e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* One evening palette in every theme: wine, tablecloth pink, melted cheese. */
+:root{color-scheme:light;--wine:#3d0b22;--deep:#2a0617;--pink:#f9bcc6;--pale:#ffe4e4;--cheese:#ffc72e;--cream:#fff3e8;--tomato:#d93a22;--ink:#2f0819;--head:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--wine);color:var(--cream);font:500 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}h3{font-size:24px}p{margin:0}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:10px 20px;font-weight:700;background:var(--cheese);color:var(--ink);transition:transform .15s,box-shadow .15s;box-shadow:0 4px 0 #00000040}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #00000040}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #00000040}
+.btn.wine{background:var(--wine);color:var(--cream)}.btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}.dark :focus-visible,.dark:focus-visible{outline-color:var(--cheese)}
+.face{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font-weight:700;color:var(--ink);background:var(--c)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--wine);display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px)}
+#bar .logo{font:400 22px/1 var(--head);color:var(--cheese);margin-right:auto;padding:0;white-space:nowrap}
+#bar nav{display:flex}#bar nav button{padding:8px 12px;font-weight:600;border-radius:99px}#bar nav button:hover{background:#ffffff1f}
+#me{display:flex;align-items:center;gap:8px;font-weight:700;padding:4px 14px 4px 4px;border-radius:99px;background:#ffffff1f}
+#me.out{background:var(--cheese);color:var(--ink);padding:4px 18px}
+#note{background:var(--cheese);color:var(--ink);text-align:center;padding:8px 16px;font-weight:600;font-size:15px}
+@media(max-width:760px){#bar nav{position:fixed;inset:auto 0 0;background:var(--deep);justify-content:space-around;padding:4px 4px max(4px,env(safe-area-inset-bottom))}body{padding-bottom:54px}}
+</style>
+<header id="bar" class="dark">
+  <button class="logo" data-go="table">Melt into 2027</button>
+  <nav aria-label="Sections"><button data-go="needs">Shopping</button><button data-go="votes">Votes</button><button data-go="crew">Crew</button></nav>
+  <button id="me" class="out" data-act="me">Log in</button>
+</header>
+<div id="note" role="status" hidden></div>
+
+<style>
+#table{padding-top:clamp(12px,2vw,28px);overflow:clip;position:relative;background:radial-gradient(70% 80% at 72% 50%,#7a1a3a 0,var(--wine) 75%)}
+#table .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,60px);align-items:center}
+h1{font-size:clamp(44px,7vw,84px);line-height:.95;color:var(--cheese)}
+#when{margin:16px 0 22px;font-size:18px;max-width:34ch;overflow-wrap:anywhere}
+#clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:400px;margin-bottom:24px}
+#clock div{background:var(--deep);border-radius:16px;padding:12px 4px 8px;text-align:center;font-size:14px}
+#clock b{display:block;font:400 clamp(28px,4vw,40px)/1 var(--head);font-variant-numeric:tabular-nums;color:var(--cream)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+#scene{width:100%;max-width:640px;display:block;margin:auto;font:700 21px Figtree,sans-serif}
+#scene [data-act]{cursor:pointer}#scene [data-act]:hover .plate{stroke:var(--cheese)}#scene [data-act]:focus-visible{outline:none}#scene [data-act]:focus-visible .plate{stroke:var(--cheese);stroke-width:7}
+.glow{animation:glow 2.6s ease-in-out infinite alternate}@keyframes glow{from{opacity:.55}to{opacity:1}}
+#cap{text-align:center;margin-top:8px;color:#ffd9d9}
+@media(max-width:860px){#table .in{grid-template-columns:minmax(0,1fr)}#scene{font-size:25px}#clock{margin-bottom:20px}}
+</style>
+<section id="table" class="band dark"><div class="in">
+  <div>
+    <h1>Melt into 2027</h1>
+    <p id="when"></p>
+    <div id="clock" role="timer" aria-label="Time until midnight"></div>
+    <div class="acts"><button class="btn" id="cta" data-act="me">Take a seat</button><button class="btn line" data-act="invite">Copy invite link</button></div>
+  </div>
+  <div><svg id="scene" viewBox="0 0 640 640" role="group" aria-label="The dinner table from above, one plate per guest"></svg><p id="cap"></p></div>
+</div></section>
+
+<style>
+#needs{background:var(--pink);color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.top p{max-width:58ch;margin-top:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.pills button{padding:8px 16px;border-radius:99px;font-weight:700;background:var(--pale)}.pills [aria-pressed=true]{background:var(--wine);color:var(--cream)}
+.group{background:var(--cream);border-radius:28px;padding:clamp(18px,3vw,34px);margin-top:18px}
+.group>h3{font-size:clamp(26px,3.4vw,34px)}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:16px 0;border-top:2px dashed #f2c3c3}
+.group h3+.row{border:0}
+.row strong{font-size:18px;display:block;line-height:1.25}.row small{font-size:14.5px;color:#6d3047}
+.meter{height:26px;border-radius:99px;background:#f8d3d3;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--tomato);transition:width .6s cubic-bezier(.2,1.4,.4,1)}.meter.ok i{background:var(--cheese)}
+.items{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.item{display:inline-flex;align-items:center;gap:8px;text-align:left;border-radius:22px;padding:4px 14px 4px 4px;background:#fff;box-shadow:0 0 0 2px #f2c3c3;font-weight:600;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+button.item:hover{box-shadow:0 0 0 2px var(--wine)}
+.item.open{background:none;box-shadow:none;outline:2px dashed var(--tomato);outline-offset:-1px;padding:2px 2px 2px 14px}
+.item.open .btn{padding:4px 14px;min-height:40px;box-shadow:none}.item.open button:not(.btn){text-align:left;font-weight:600;padding:0}
+.item .face{width:32px;height:32px;font-size:14px}
+.none{padding:28px 0 6px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row .meter,.row .gap{grid-column:1/-1;grid-row:2}.row .gap{display:none}}
+</style>
+<section id="needs" class="band"><div class="in">
+  <div class="top"><div><h2>What we need</h2><p id="basis"></p></div>
+  <div class="acts"><button class="btn wine" data-act="item">Add something</button><button class="btn line" data-act="copylist">Copy list for the chat</button></div></div>
+  <div class="pills" id="filter" role="group" aria-label="Filter the list"></div>
+  <div id="groups"></div>
+</div></section>
+
+<style>
+#votes{background:var(--cheese);color:var(--ink)}
+#polls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.poll{background:var(--cream);border-radius:28px;padding:26px}
+.poll header{display:flex;gap:10px;justify-content:space-between;align-items:start;margin-bottom:16px}.poll h3{overflow-wrap:anywhere;padding-top:8px}
+.opt{display:flex;gap:4px;margin-bottom:8px}
+.opt .v{position:relative;flex:1;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:18px;background:#ffe9b8;text-align:left;font-weight:700;overflow:hidden;min-height:52px}
+.opt .v>*{position:relative}.opt .v i{position:absolute;inset:0 auto 0 0;background:#ffc72e;transition:width .5s}
+.opt .v span:nth-of-type(1){flex:1;overflow-wrap:anywhere}.opt .v[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--wine)}
+.opt .who{display:flex}.opt .who .face{width:26px;height:26px;font-size:12px;margin-left:-6px;box-shadow:0 0 0 2px var(--cream)}
+.x{width:44px;flex:none;font-size:22px;line-height:1;border-radius:50%;opacity:.7}.x:hover{opacity:1;background:#00000014}
+.addopt{display:flex;gap:8px;margin-top:14px}.addopt input{flex:1}
+input,select,textarea{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid #b98091;background:#fff;color:var(--ink)}
+</style>
+<section id="votes" class="band"><div class="in">
+  <div class="top"><div><h2>Settle it with a vote</h2><p>One vote each per question. Tap your choice again to take it back.</p></div>
+  <button class="btn wine" data-act="poll">Ask the group something</button></div>
+  <div id="polls"></div>
+</div></section>
+
+<style>
+#split{display:flex;gap:6px;margin-bottom:28px}
+#split div{flex:var(--n) 1 0;min-width:88px;border-radius:22px;padding:16px 18px;color:var(--ink);background:var(--b);font-weight:700;transition:flex .5s}
+#split b{display:block;font:400 clamp(36px,6vw,60px)/1 var(--head)}
+#guests{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.g{background:#571531;border-radius:24px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.g .face{width:46px;height:46px;font-size:20px}.g strong{font-size:19px;overflow-wrap:anywhere;line-height:1.2}.g p{grid-column:1/-1;font-size:15px;color:#ffdada;overflow-wrap:anywhere}
+.g .tag{font-size:14px;color:var(--cheese);display:block}.g.no{opacity:.65}.g .alert{color:var(--cheese);font-weight:700}
+footer{background:var(--deep);padding:32px max(5vw,16px);color:#ffd9d9;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+</style>
+<section id="crew" class="band dark"><div class="in">
+  <div class="top"><div><h2>Who eats what</h2><p id="crewline"></p></div><button class="btn" id="hostbtn" data-act="settings" hidden>Party settings</button></div>
+  <div id="split"></div><div id="guests"></div>
+</div></section>
+<footer class="dark"><div class="in"><span id="foot">Glass of water between rounds. Settle the ride home before the first cork.</span><button class="btn line" data-act="boom">Set off fireworks</button></div></footer>
+
+<style>
+dialog{border:0;border-radius:28px;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:var(--cream);box-shadow:0 30px 80px #0009}
+dialog::backdrop{background:#2a0617cc}
+dialog form{padding:26px clamp(18px,4vw,30px) 28px;display:grid;gap:16px}
+dialog .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}dialog h3{font-size:30px}
+label,legend{font-weight:700}label>input,label>select,label>textarea{margin-top:6px;font-weight:500}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0;inset:0;min-height:0;margin:0;cursor:pointer}
+.pick span{display:block;padding:10px 16px;border-radius:99px;background:#fbd5d5;font-weight:600}
+.pick input:checked+span{background:var(--wine);color:var(--cream)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:#b32110;font-weight:700}.err:empty{display:none}.hint{font-size:14.5px;color:#6d3047;font-weight:500}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}.txt{font-weight:700;text-decoration:underline;padding:0 8px}
+#toasts{position:fixed;z-index:20;right:16px;bottom:70px;display:grid;gap:8px;justify-items:end;pointer-events:none;max-width:calc(100vw - 32px);border:0;background:none;padding:0;margin:0;inset:auto 16px 70px auto;overflow:visible}
+#toasts div{background:#fff;color:var(--ink);padding:12px 18px;border-radius:18px;font-weight:700;box-shadow:0 8px 30px #0006;animation:pop .35s cubic-bezier(.2,1.6,.4,1);overflow-wrap:anywhere}@keyframes pop{from{transform:translateY(20px) scale(.9);opacity:0}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="form" method="dialog" novalidate></form></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<script>
+{
+// ---------------------------------------------------------------- set-up
+// Both values are public by design. The database only answers to the secret
+// party code in the invite link. Left empty, the site runs as a local preview.
+const SUPABASE_URL = '';
+const SUPABASE_KEY = '';
+
+const MIDNIGHT = new Date('2027-01-01T00:00:00+01:00');
+const COLORS = ['#ffc72e','#ff8f7a','#9fd8c4','#c9b3ff','#ffa9d0','#8fc9f2','#f3e3b5','#ff9f45','#b9dd74','#e0b0a0'];
+const EATS = {raclette:'Raclette', gourmet:'Gourmet', both:'Both'};
+const DRINKS = {bubbles:'Bubbles', wine:'Wine', beer:'Beer', spirits:'Spirits and cocktails'};
+const NIGHT = {'':'Not sure yet', sleep:'Sleeping over', bob:'Designated driver', other:'Getting home some other way'};
+const LEVEL = {0.7:'Civilised', 1:'Festive', 1.4:'A lot'};
+const GROUPS = [
+  ['Drinks', {bubbles:['Bubbles','bottles'], wine:['Wine','bottles'], beer:['Beer','bottles'], spirits:['Spirits','bottles'], soft:['Soft drinks and water','litres']}],
+  ['Dinner', {meat:['Meat and fish','kg'], cheese:['Raclette cheese','kg'], potato:['Potatoes','kg'], veg:['Vegetables and salad','kg'], bread:['Bread','loaves'], sauce:['Sauces and butter','jars']}],
+  ['Dessert', {dessert:['Dessert','portions']}],
+  ['Kit', {grill:['Raclette or gourmet grills','grills'], other:['Everything else','pieces']}]];
+const CATS = Object.assign({}, ...GROUPS.map(g => g[1]));
+const BOTTLE = {bubbles:'#e9c75a', wine:'#8e1238', beer:'#9a5a1c', spirits:'#8fd0e8', soft:'#ffffff'};
+const ERR = {noparty:'This invite link does not work. Ask the host for a new one.', name:'Enter a name of up to 24 letters.', pin:'The PIN needs to be four digits.',
+  taken:'That name already has a seat. Log in instead, or add an initial.', full:'The list is full.', noguest:'Nobody with that name has a seat yet.',
+  locked:'Too many wrong tries. Wait 15 minutes, or ask the host to reset your PIN.', wrongpin:'That PIN is not right.', auth:'You have been logged out. Log in again.',
+  denied:'Only the person who added this, or the host, can change it.', gone:'Someone just removed that.', claimed:'Someone beat you to it.', size:'That text is too long.',
+  offline:'No connection. Nothing was saved, so try again in a moment.'};
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.min(n, 999) : 0; };
+const fmt = n => String(Math.round(n * 100) / 100);
+const uid = () => 'x' + Array.from(crypto.getRandomValues(new Uint8Array(9)), b => b.toString(16).padStart(2, '0')).join('');
+const unit = (n, u) => fmt(n) + ' ' + (n === 1 ? ({loaves:'loaf', litres:'litre', kg:'kg'}[u] || u.replace(/s$/, '')) : u);
+const store = {mem:{}, get(k){ try { return localStorage.getItem(k) ?? this.mem[k] ?? null; } catch { return this.mem[k] ?? null; } },
+  set(k, v){ this.mem[k] = v; try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }};
+
+const DEMO = !SUPABASE_URL;
+const code = DEMO ? 'demo' : (location.hash.match(/^#p=([a-z0-9]{8,64})$/)?.[1] || store.get('nye:code') || '');
+if (!DEMO && code) store.set('nye:code', code);
+const K = 'nye:' + code + ':';
+let token = store.get(K + 'token'), myId = store.get(K + 'id');
+let S = {rev:0, settings:{}, guests:[], docs:[]}, loaded = false, filter = 'all';
+
+// ---------------------------------------------------------------- shared data
+const rpc = DEMO ? demoServer() : async (fn, args) => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/nye_' + fn, {method:'POST', signal:c.signal,
+      headers:{'content-type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(args)});
+    return r.ok ? await r.json() : {error:'offline'};
+  } catch { return {error:'offline'}; } finally { clearTimeout(t); }
+};
+
+let busy = null, misses = 0;
+function pull() { return busy ||= (async () => {
+  const r = await rpc('pull', {p_code:code, p_since:S.rev});
+  if (r.error) { if (r.error === 'noparty' || ++misses > 1) note(r.error === 'offline' ? 'Connection lost. Trying again.' : ERR[r.error]); return; }
+  misses = 0; note(DEMO ? 'Preview with made-up guests. What you change here stays on this device.' : '');
+  if (!r.docs) return;
+  const old = S; S = r;
+  if (token && !me()) { token = null; store.set(K + 'token', null); }
+  if (loaded) announce(old, S);
+  loaded = true; render();
+})().finally(() => { busy = null; }); }
+
+async function send(fn, args = {}) {
+  const r = await rpc(fn, args);
+  if (r.error === 'auth') { token = null; store.set(K + 'token', null); render(); }
+  if (!r.error || r.error === 'gone' || r.error === 'claimed') { await busy; await pull(); }
+  return r;
+}
+async function quick(fn, args, done) { const r = await send(fn, {p_token:token, ...args}); if (r.error) toast(ERR[r.error] || 'That did not work. Try again.'); else done?.(); }
+
+const me = () => token ? S.guests.find(g => g.id === myId) : null;
+const guest = id => S.guests.find(g => g.id === id);
+const of = kind => S.docs.filter(d => d.kind === kind);
+const color = g => COLORS[Math.max(0, S.guests.indexOf(g)) % COLORS.length];
+const face = g => `<span class="face" style="--c:${color(g)}" aria-hidden="true">${esc([...g.name][0]?.toUpperCase())}</span>`;
+const coming = () => S.guests.filter(g => g.profile.in !== false);
+
+function announce(a, b) {
+  const had = new Map(a.docs.map(d => [d.id, d])), seen = new Set(a.guests.map(g => g.id)), out = [];
+  for (const g of b.guests) if (!seen.has(g.id) && g.id !== myId) out.push(g.name + ' took a seat');
+  for (const d of b.docs) if (d.kind === 'item' && d.data.by && d.data.by !== myId && had.get(d.id)?.data.by !== d.data.by) out.push((guest(d.data.by)?.name || 'Someone') + ' is bringing ' + d.data.what);
+  out.slice(0, 3).forEach(toast); if (out.length) boom(1);
+}
+
+// ---------------------------------------------------------------- how much we need
+// Rules of thumb per person. Seats not taken yet count as someone who eats both and drinks.
+function needs() {
+  const n = {}, add = (k, v) => n[k] = (n[k] || 0) + v, lv = num(S.settings.level) || 1.4;
+  const list = coming().map(g => g.profile);
+  while (list.length < expected()) list.push({eats:'both', drinks:['wine', 'beer']});
+  for (const p of list) {
+    const r = p.eats === 'raclette' ? 1 : p.eats === 'gourmet' ? 0 : .5, g = 1 - r, d = Array.isArray(p.drinks) ? p.drinks.filter(x => DRINKS[x]) : [];
+    add('cheese', r * .25); add('meat', p.veggie ? 0 : g * .25 + r * .1); add('veg', .2 + (p.veggie ? g * .2 : 0));
+    add('potato', r * .3 + g * .2); add('bread', .25); add('sauce', .35); add('dessert', 1); add('soft', d.length ? .75 : 1.5);
+    if (d.length) add('bubbles', .25 * lv);
+    for (const x of d) add(x, {bubbles:.5, wine:.75, beer:5, spirits:.25}[x] * lv / d.length);
+  }
+  const N = list.length; n.grill = N / 8;
+  for (const k in n) n[k] = CATS[k][1] === 'kg' ? Math.ceil(n[k] * 4 - 1e-9) / 4 : Math.ceil(n[k] - 1e-9);
+  return n;
+}
+const expected = () => S.settings.expected === undefined ? 10 : Math.min(30, num(S.settings.expected));
+const have = k => of('item').filter(d => d.data.cat === k && d.data.by).reduce((s, d) => s + num(d.data.qty), 0);
+
+// ---------------------------------------------------------------- draw
+function render() {
+  const keep = document.activeElement?.closest?.('main,section')?.id && document.activeElement.dataset.k;
+  const m = me(), s = S.settings, b = $('#me');
+  b.className = m ? '' : 'out'; b.innerHTML = m ? face(m) + esc(m.name) : 'Log in';
+  $('#cta').textContent = m ? 'Change my answers' : 'Take a seat';
+  $('#when').textContent = [`Thursday 31 December, from ${s.time || '19:00'}`, s.place, s.msg || 'Drinks first, then raclette and gourmet, then dessert.'].filter(Boolean).join('. ').replace(/\.\. /g, '. ');
+  $('#hostbtn').hidden = !m?.host;
+  scene(); shop(); polls(); crew();
+  if (keep) document.querySelector(`[data-k="${CSS.escape(keep)}"]`)?.focus({preventScroll:true});
+}
+
+function scene() {
+  const gs = coming(), N = Math.max(gs.length, expected(), 4), at = (i, rx, ry) => { const a = -Math.PI / 2 + i / N * 2 * Math.PI; return [320 + rx * Math.cos(a), 320 + ry * Math.sin(a), a * 180 / Math.PI]; };
+  const size = Math.min(1, 11 / N);
+  let h = `<defs><pattern id="gin" width="44" height="44" patternUnits="userSpaceOnUse"><path fill="#f49fae" opacity=".5" d="M0 0h22v44H0z"/><path fill="#f49fae" opacity=".5" d="M0 0h44v22H0z"/></pattern>
+  <radialGradient id="hot"><stop stop-color="#ff9a3c"/><stop offset="1" stop-color="#d93a22"/></radialGradient><linearGradient id="iron" x2="0" y2="1"><stop stop-color="#5a4a52"/><stop offset="1" stop-color="#2c2027"/></linearGradient></defs>
+  <ellipse cx="326" cy="338" rx="306" ry="300" fill="#1d0310" opacity=".55"/>`;
+  for (let i = 0; i < 44; i++) { const a = i / 44 * 2 * Math.PI; h += `<circle cx="${320 + 288 * Math.cos(a)}" cy="${320 + 288 * Math.sin(a)}" r="24" fill="#fff3e8"/>`; }
+  h += `<circle cx="320" cy="320" r="290" fill="#f9bcc6"/><circle cx="320" cy="320" r="290" fill="url(#gin)"/>`;
+  // bottles that people are bringing stand between the plates and the grill
+  const bs = Object.keys(BOTTLE).flatMap(k => Array(Math.min(10, Math.round(have(k)))).fill(k)).slice(0, N * 2);
+  const pos = Array.from({length:N * 2}, (_, j) => j % 2 ? j : (j + N) % (N * 2));
+  bs.forEach((k, j) => { const p = pos[j], [x, y] = at((p + .5) / 2, 178, 166); h += `<circle cx="${x + 4}" cy="${y + 6}" r="13" fill="#7a1a3a" opacity=".35"/><circle cx="${x}" cy="${y}" r="13" fill="${BOTTLE[k]}" stroke="#2f0819" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="#fff3e8" stroke="#2f0819" stroke-width="2"/><path d="M${x - 8} ${y - 4}a9 9 0 0 1 5-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; });
+  // pans, one per guest
+  gs.forEach((g, i) => { const [x, y, a] = at(i, 124, 96), e = g.profile.eats, cheese = '#ffc72e', meat = '#a23b2a';
+    h += `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="14" y="-5" width="38" height="10" rx="5" fill="${color(g)}" stroke="#2f0819" stroke-width="2"/><rect x="-18" y="-17" width="36" height="34" rx="8" fill="#3a2b33" stroke="#1c1217" stroke-width="2"/>${e === 'gourmet' ? `<path d="M-10-6q8-9 17-3 5 10-5 14-12 3-12-11z" fill="${meat}"/><path d="M-5-3l9 7" stroke="#e8a38f" stroke-width="3"/>` : e === 'raclette' ? `<rect x="-13" y="-12" width="26" height="24" rx="6" fill="${cheese}"/><circle cx="-4" cy="-3" r="3" fill="#f0a818"/><circle cx="5" cy="5" r="2.5" fill="#f0a818"/>` : `<path d="M-13-6q0-6 6-6h7v24h-7q-6 0-6-6z" fill="${cheese}"/><ellipse cx="7" cy="0" rx="6" ry="9" fill="${meat}"/>`}</g>`; });
+  // the grill
+  h += `<ellipse cx="324" cy="330" rx="112" ry="84" fill="#7a1a3a" opacity=".4"/><ellipse cx="320" cy="320" rx="110" ry="82" fill="url(#iron)" stroke="#1c1217" stroke-width="3"/><ellipse class="glow" cx="320" cy="320" rx="96" ry="69" fill="url(#hot)"/><ellipse cx="320" cy="320" rx="90" ry="63" fill="#3b2c34"/>`;
+  for (let i = -3; i < 4; i++) { const w = 58 * Math.sqrt(1 - (i * 24 / 90) ** 2); h += `<path d="M${320 + i * 24} ${320 - w}v${w * 2}" stroke="#57464f" stroke-width="5" stroke-linecap="round"/>`; }
+  h += `<g stroke="#1c1217" stroke-width="2"><path d="M262 300q14-18 36-8 16 12 2 28-22 14-38 0-8-8 0-20z" fill="#a8452f"/><path d="M272 312l22-14M280 320l22-14" stroke="#5e1e14" stroke-width="4"/><rect x="334" y="280" width="54" height="17" rx="8.5" fill="#c9653a" transform="rotate(18 360 288)"/><rect x="326" y="304" width="54" height="17" rx="8.5" fill="#c9653a" transform="rotate(18 352 312)"/><circle cx="290" cy="352" r="13" fill="#e9d9bd"/><path d="M285 350q5-6 10 0v7h-10z" fill="#c4a87e"/><path d="M330 338q18-10 30 4-4 18-22 16-12-6-8-20z" fill="#d93a22"/><path d="M338 344q8-4 14 3" stroke="#ffb199" stroke-width="3" fill="none"/></g>`;
+  // plates
+  for (let i = 0; i < N; i++) { const g = gs[i], [x, y] = at(i, 240, 236);
+    if (!g) { h += `<g transform="translate(${x} ${y}) scale(${size})" data-act="${me() ? 'invite' : 'me'}" role="button" tabindex="0" aria-label="Free seat"><circle class="plate" r="43" fill="#fff3e8" fill-opacity=".55" stroke="#7a1a3a" stroke-width="3" stroke-dasharray="8 7"/><path d="M-13 0h26M0-13v26" stroke="#7a1a3a" stroke-width="6" stroke-linecap="round"/></g>`; continue; }
+    const nm = [...g.name], label = nm.length > 9 ? nm.slice(0, 8).join('') + '…' : g.name, w = 24 + [...label].length * 14, e = g.profile.eats;
+    h += `<g transform="translate(${x} ${y}) scale(${size})" data-act="guest" data-id="${esc(g.id)}" role="button" tabindex="0" aria-label="${esc(g.name)}, ${esc(EATS[e] || 'no answer yet')}"><circle cx="4" cy="7" r="46" fill="#7a1a3a" opacity=".35"/><circle class="plate" r="45" fill="#fff" stroke="${color(g)}" stroke-width="5"/><circle r="31" fill="#fff" stroke="#efd9d9" stroke-width="2"/>
+    ${e !== 'gourmet' ? '<path d="M-22-10q6-14 20-10 10 2 8 12t-12 11q-18 0-16-13z" fill="#ffc72e"/><ellipse cx="-9" cy="-9" rx="7" ry="5" fill="#f3e0a4"/>' : ''}${e !== 'raclette' ? '<path d="M4-16q14-6 20 6 0 12-12 12-12-4-8-18z" fill="#a23b2a"/><path d="M10-10l8 7" stroke="#e8a38f" stroke-width="3"/>' : ''}<circle cx="-2" cy="-22" r="4" fill="#6fae4e"/>
+    <rect x="${-w / 2}" y="13" width="${w}" height="31" rx="9" fill="#2f0819"/><text y="36" text-anchor="middle" fill="#fff3e8">${esc(label)}</text></g>`; }
+  $('#scene').innerHTML = h;
+  const free = N - gs.length;
+  $('#cap').textContent = (free ? `${gs.length} seated, ${free} ${free === 1 ? 'plate' : 'plates'} still free.` : `All ${gs.length} seated.`) + (bs.length ? ' The bottles are the drinks people have promised.' : ' Promise some drinks and the bottles appear on the table.');
+}
+
+function shop() {
+  const need = needs(), items = of('item'), got = coming().length, ex = expected();
+  $('#basis').textContent = `Amounts for ${Math.max(got, ex)} people, worked out from what everyone eats and drinks.` + (ex > got ? ` ${ex - got} ${ex - got === 1 ? 'seat is' : 'seats are'} still free and counted as eating both.` : '');
+  const F = {all:'Everything', missing:'Still missing', mine:'My things', host:'From the host'};
+  $('#filter').innerHTML = Object.entries(F).map(([k, v]) => `<button data-act="filter" data-id="${k}" data-k="f-${k}" aria-pressed="${filter === k}">${v}</button>`).join('');
+  const html = GROUPS.map(([title, cats]) => {
+    const rows = Object.entries(cats).map(([k, [name, u]]) => {
+      const n = need[k] || 0, h = have(k), left = Math.max(0, n - h); let list = items.filter(d => d.data.cat === k);
+      if (filter === 'mine') list = list.filter(d => d.data.by && d.data.by === me()?.id);
+      if (filter === 'host') list = list.filter(d => guest(d.data.by)?.host);
+      if (filter === 'missing' ? !(left > 0 || list.some(d => !d.data.by)) : filter !== 'all' && !list.length) return '';
+      const line = k === 'other' ? 'Ice, glasses, music, decorations' : !n ? 'Nobody asked for this' : left ? `${fmt(h)} of ${unit(n, u)}` : `Covered: ${unit(h, u)}`;
+      return `<div class="row"><div><strong>${name}</strong><small>${line}</small></div>${k === 'other' ? '<span class="gap"></span>' : `<div class="meter ${left ? '' : 'ok'}" role="img" aria-label="${n ? Math.min(100, Math.round(h / n * 100)) : 100}% covered"><i style="width:${n ? Math.min(100, h / n * 100) : 0}%"></i></div>`}
+      <button class="btn ${left ? '' : 'line'}" data-act="item" data-cat="${k}" data-k="add-${k}" aria-label="Bring something: ${name}">I'll bring this</button>${list.length ? `<div class="items">${list.map(chip).join('')}</div>` : ''}</div>`;
+    }).join('');
+    return rows && `<div class="group"><h3>${title}</h3>${rows}</div>`;
+  }).join('');
+  $('#groups').innerHTML = html || `<p class="none">${{missing:'Nothing is missing. The table is covered.', mine:me() ? 'You have not promised anything yet. Pick something from the full list.' : 'Log in to see what you are bringing.', host:'The host has not added anything yet.'}[filter]}</p>`;
+}
+function chip(d) {
+  const g = guest(d.data.by), q = num(d.data.qty), t = `${esc(d.data.what)}${q ? ', ' + unit(q, CATS[d.data.cat][1]) : ''}`, id = esc(d.id);
+  if (!g) return `<span class="item open"><button data-act="edit" data-id="${id}" data-k="e-${id}">${t}</button><button class="btn" data-act="claim" data-id="${id}" data-k="c-${id}" aria-label="Take ${esc(d.data.what)}">Take it</button></span>`;
+  return `<button class="item" data-act="edit" data-id="${id}" data-k="e-${id}">${face(g)}<span>${t}<br><small>${esc(g.name)}${g.host ? ', host' : ''}</small></span></button>`;
+}
+
+function polls() {
+  const m = me(), opts = of('opt'), votes = of('vote'), typed = Object.fromEntries([...document.querySelectorAll('.addopt input')].map(i => [i.id, i.value])), act = document.activeElement?.id;
+  $('#polls').innerHTML = of('poll').map(p => {
+    const os = opts.filter(o => o.data.poll === p.id), max = Math.max(1, votes.filter(v => v.data.poll === p.id).length), can = d => m && (m.host || d.owner === m.id), pid = esc(p.id);
+    return `<article class="poll"><header><h3>${esc(p.data.q)}</h3>${can(p) ? `<button class="x" data-act="del" data-id="${pid}" aria-label="Remove question">×</button>` : ''}</header>
+    ${os.map(o => { const vs = votes.filter(v => v.data.opt === o.id), mine = m && vs.some(v => v.owner === m.id), id = esc(o.id);
+      return `<div class="opt"><button class="v" data-act="vote" data-id="${id}" data-poll="${pid}" data-k="v-${id}" aria-pressed="${!!mine}"><i style="width:${vs.length / max * 100}%"></i><span>${esc(o.data.text)}</span><span class="who">${vs.slice(0, 5).map(v => guest(v.owner)).filter(Boolean).map(face).join('')}</span><b>${vs.length}</b></button>${can(o) ? `<button class="x" data-act="del" data-id="${id}" aria-label="Remove ${esc(o.data.text)}">×</button>` : ''}</div>`; }).join('') || '<p>No ideas yet. Add the first one.</p>'}
+    <form class="addopt" data-poll="${pid}"><input id="new-${pid}" maxlength="60" aria-label="New idea" placeholder="Add your idea"><button class="btn wine">Add</button></form></article>`;
+  }).join('') || '<p>No open questions right now.</p>';
+  for (const k in typed) { const i = document.getElementById(k); if (i) i.value = typed[k]; }
+  if (act?.startsWith('new-')) document.getElementById(act)?.focus({preventScroll:true});
+}
+
+function crew() {
+  const gs = coming(), c = k => gs.filter(g => (EATS[g.profile.eats] ? g.profile.eats : 'both') === k).length, sleep = gs.filter(g => g.profile.night === 'sleep').length, bob = gs.filter(g => g.profile.night === 'bob').length;
+  $('#crewline').textContent = gs.length ? `${sleep} sleeping over, ${bob} designated ${bob === 1 ? 'driver' : 'drivers'}, ${gs.filter(g => g.profile.veggie).length} vegetarian.` : 'Nobody has a seat yet. The first person to sit down becomes the host.';
+  $('#split').innerHTML = [['raclette', '#ffc72e'], ['both', '#f9bcc6'], ['gourmet', '#ff8f7a']].map(([k, b]) => `<div style="--n:${c(k) + .6};--b:${b}"><b>${c(k)}</b>${EATS[k]}</div>`).join('');
+  $('#guests').innerHTML = S.guests.map(g => { const p = g.profile, out = p.in === false, d = (Array.isArray(p.drinks) ? p.drinks : []).map(x => DRINKS[x]).filter(Boolean), n = of('item').filter(x => x.data.by === g.id).length;
+    return `<div class="g ${out ? 'no' : ''}">${face(g)}<div><strong>${esc(g.name)}</strong>${g.host ? '<span class="tag">Host</span>' : ''}</div>${me()?.host || g.id === me()?.id ? `<button class="x" data-act="guest" data-id="${esc(g.id)}" aria-label="Edit ${esc(g.name)}">⋯</button>` : '<span></span>'}
+    <p>${out ? 'Cannot make it' : [EATS[p.eats] || 'Both', p.veggie ? 'vegetarian' : '', d.length ? d.join(', ').toLowerCase() : 'no alcohol'].filter(Boolean).join(', ')}</p>${!out && NIGHT[p.night] && p.night ? `<p>${NIGHT[p.night]}</p>` : ''}${p.diet ? `<p class="alert">Allergies and no-gos: ${esc(p.diet)}</p>` : ''}<p>${n ? `Bringing ${n} ${n === 1 ? 'thing' : 'things'}` : out ? '' : 'Bringing nothing yet'}</p></div>`; }).join('');
+}
+
+// ---------------------------------------------------------------- dialogs
+let onSubmit = null;
+function open(title, body, submit, after = '') {
+  $('#form').innerHTML = `<div class="hd"><h3 id="dt">${title}</h3><button type="button" class="x" data-act="close" aria-label="Close">×</button></div>${body}<p class="err" id="err" role="alert"></p>${after}`;
+  onSubmit = submit; if (!$('#dlg').open) $('#dlg').showModal();
+}
+const close = () => $('#dlg').close();
+const pick = (type, name, opts, val) => `<div class="pick">${Object.entries(opts).map(([k, v]) => `<label><input type="${type}" id="${name}-${k || 'none'}" name="${name}" value="${k}" ${[].concat(val).map(String).includes(k) ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div>`;
+const foot = (label, extra = '') => `<div class="foot">${extra || '<span></span>'}<button class="btn">${label}</button></div>`;
+const answers = p => `<fieldset><legend>Are you in?</legend>${pick('radio', 'in', {yes:'I\'ll be there', no:'Can\'t make it'}, p.in === false ? 'no' : 'yes')}</fieldset>
+  <fieldset><legend>What do you eat?</legend>${pick('radio', 'eats', EATS, p.eats || 'both')}</fieldset>
+  <div class="pick"><label><input type="checkbox" id="veggie" name="veggie" ${p.veggie ? 'checked' : ''}><span>I'm vegetarian</span></label></div>
+  <fieldset><legend>What do you drink?</legend>${pick('checkbox', 'drinks', DRINKS, p.drinks || [])}<p class="hint" style="margin-top:6px">Pick none if you're not drinking.</p></fieldset>
+  <label>Allergies or things you don't eat<input id="diet" name="diet" maxlength="100" value="${esc(p.diet)}" autocomplete="off"></label>
+  <label>After the party<select id="night" name="night">${Object.entries(NIGHT).map(([k, v]) => `<option value="${k}" ${k === (p.night || '') ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`;
+const readAnswers = f => ({in:f.get('in') !== 'no', eats:f.get('eats') || 'both', veggie:f.has('veggie'), drinks:f.getAll('drinks'), diet:f.get('diet').trim(), night:f.get('night')});
+const creds = names => `<div class="two"><label>Name<input id="name" name="name" maxlength="24" autocomplete="nickname" ${names ? 'list="nl"' : ''}></label><label>4-digit PIN<input id="pin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>${names ? `<datalist id="nl">${S.guests.map(g => `<option value="${esc(g.name)}">`).join('')}</datalist>` : ''}`;
+
+function join() {
+  open('Take a seat', creds() + '<p class="hint">You choose the PIN. Name and PIN let you log in on any device.</p>' + answers({}), f => enter('join', f, {p_profile:readAnswers(f)}),
+    foot('Sit down', '<button type="button" class="txt" data-act="login">I already have a seat</button>'));
+}
+function login() {
+  open('Log in', creds(true) + '<p class="hint">Forgot your PIN? The host can reset it.</p>', f => enter('login', f), foot('Log in', '<button type="button" class="txt" data-act="join">I\'m new here</button>'));
+}
+async function enter(fn, f, more = {}) {
+  const r = await rpc(fn, {p_code:code, p_name:f.get('name').trim(), p_pin:f.get('pin'), ...more});
+  if (r.error) return r;
+  token = r.token; myId = r.id; store.set(K + 'token', token); store.set(K + 'id', myId);
+  await busy; S.rev = 0; await pull(); if (fn === 'join') boom(4); toast(`Welcome, ${me()?.name || 'friend'}`);
+}
+function need(fn) { if (me()) fn(); else store.get(K + "id") ? login() : join(); }
+function profile() {
+  open('My answers', answers(me().profile), f => send('profile', {p_token:token, p_profile:readAnswers(f)}), foot('Save', '<button type="button" class="txt" data-act="logout">Log out</button>'));
+}
+function item(cat = 'bubbles', d = null) {
+  const x = d?.data || {cat, by:myId, qty:''}, m = me(), mayEdit = !d || m.host || d.owner === m.id || x.by === m.id;
+  if (!mayEdit) return toast(ERR.denied);
+  const by = x.by && x.by !== m.id ? {[x.by]:esc(guest(x.by)?.name || 'Someone')} : {};
+  const extra = d ? (m.host || d.owner === m.id ? `<button type="button" class="txt" data-act="delitem" data-id="${esc(d.id)}">Remove</button>` : `<button type="button" class="txt" data-act="unclaim" data-id="${esc(d.id)}">I can't bring this after all</button>`) : '';
+  open(d ? 'Change this' : 'Add to the table', `<label>What kind?<select id="cat" name="cat">${GROUPS.map(([t, c]) => `<optgroup label="${t}">${Object.entries(c).map(([k, v]) => `<option value="${k}" ${k === x.cat ? 'selected' : ''}>${v[0]}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <label>What exactly?<input id="what" name="what" maxlength="60" value="${esc(x.what)}" autocomplete="off"></label>
+    <label><span id="ql"></span><input id="qty" name="qty" inputmode="decimal" value="${x.qty ? esc(x.qty) : ''}" autocomplete="off"></label>
+    <fieldset><legend>Who brings it?</legend>${pick('radio', 'by', {[m.id]:'I will', ...by, open:'Someone else should'}, x.by || 'open')}</fieldset>`,
+  f => { const what = f.get('what').trim(), raw = f.get('qty').trim().replace(',', '.'), qty = Number(raw), c = f.get('cat');
+    if (!what) return {msg:'Say what it is.'}; if (raw ? !(qty > 0 && qty < 1000) : c !== 'other') return {msg:'Fill in an amount, for example 2 or 1.5.'};
+    const v = f.get('by'); return send('put', {p_token:token, p_id:d?.id || uid(), p_kind:'item', p_data:{cat:c, what, qty:raw ? qty : 0, by:v === 'open' ? null : v}}).then(r => { if (!r.error && !d) boom(2); return r; }); }, foot(d ? 'Save' : 'Put it on the table', extra));
+  const ql = () => { const c = $('#cat').value, left = Math.max(0, (needs()[c] || 0) - have(c)); $('#ql').textContent = `How many ${CATS[c][1]}?` + (c === 'other' ? ' (optional)' : left ? ` Still missing: ${fmt(left)}` : ''); }; $('#cat').onchange = ql; ql();
+}
+function guestCard(g) {
+  const m = me(); if (!g) return; if (m && g.id === m.id) return profile();
+  const p = g.profile, things = of('item').filter(d => d.data.by === g.id);
+  open(esc(g.name), `<p>${EATS[p.eats] || 'Both'}${p.veggie ? ', vegetarian' : ''}. ${p.diet ? 'Allergies and no-gos: ' + esc(p.diet) + '.' : ''}</p><p><strong>${things.length ? 'Bringing' : 'Bringing nothing yet'}</strong>${things.map(d => '<br>' + esc(d.data.what)).join('')}</p>`, () => {},
+    m?.host ? `<div class="foot"><button type="button" class="txt" data-act="resetpin" data-id="${esc(g.id)}">Reset PIN</button><button type="button" class="txt" data-act="kick" data-id="${esc(g.id)}">Remove from the party</button></div>` : '');
+}
+function settings() {
+  const s = S.settings;
+  open('Party settings', `<div class="two"><label>Doors open<input id="time" name="time" type="time" value="${esc(s.time || '19:00')}"></label><label>People expected<input id="expected" name="expected" inputmode="numeric" value="${expected()}"></label></div>
+    <label>Where<input id="place" name="place" maxlength="100" value="${esc(s.place)}" autocomplete="off"></label><p class="hint">Anyone with the invite link can read this.</p>
+    <label>Message on top<textarea id="msg" name="msg" rows="2" maxlength="200">${esc(s.msg)}</textarea></label>
+    <fieldset><legend>How much drink per person?</legend>${pick('radio', 'level', LEVEL, s.level || 1.4)}</fieldset>`,
+  f => { const n = Number(f.get('expected')); if (!(Number.isInteger(n) && n > 0 && n <= 30)) return {msg:'Enter how many people you expect, from 1 to 30.'};
+    return send('host', {p_token:token, p_action:'settings', p_settings:{time:f.get('time'), expected:n, place:f.get('place').trim(), msg:f.get('msg').trim(), level:Number(f.get('level'))}}); }, foot('Save'));
+}
+function sure(title, text, label, go) { open(title, `<p>${text}</p>`, go, foot(label, '<button type="button" class="txt" data-act="close">Keep it</button>')); }
+
+// ---------------------------------------------------------------- actions
+const doc = id => S.docs.find(d => d.id === id);
+const A = {
+  me: () => me() ? profile() : S.guests.length && store.get(K + 'id') ? login() : join(), join, login, close,
+  logout() { token = null; store.set(K + 'token', null); close(); render(); toast('Logged out'); },
+  item: e => need(() => item(e.dataset.cat)), edit: e => need(() => doc(e.dataset.id) && item(null, doc(e.dataset.id))),
+  claim: e => need(() => quick('claim', {p_id:e.dataset.id, p_on:true}, () => { boom(2); toast('Yours. Thank you'); })),
+  unclaim: e => { close(); quick('claim', {p_id:e.dataset.id, p_on:false}); }, delitem: e => { close(); quick('del', {p_id:e.dataset.id}); },
+  vote: e => need(() => quick('vote', {p_poll:e.dataset.poll, p_opt:e.dataset.id})),
+  del: e => { const d = doc(e.dataset.id); if (d) sure('Remove this?', `“${esc(d.data.q || d.data.text)}” and its votes will be gone for everyone.`, 'Remove', () => send('del', {p_token:token, p_id:d.id})); },
+  poll: () => need(() => open('Ask the group', '<label>Your question<input id="q" name="q" maxlength="80" autocomplete="off"></label><label>Choices, one per line<textarea id="os" name="os" rows="4" maxlength="400"></textarea></label><p class="hint">You can leave the choices empty and let everyone add their own.</p>', async f => {
+    const q = f.get('q').trim(), id = uid(); if (!q) return {msg:'Type a question first.'};
+    let r = await send('put', {p_token:token, p_id:id, p_kind:'poll', p_data:{q}});
+    for (const t of f.get('os').split('\n').map(x => x.trim().slice(0, 60)).filter(Boolean).slice(0, 8)) if (!r.error) r = await send('put', {p_token:token, p_id:uid(), p_kind:'opt', p_data:{poll:id, text:t}});
+    return r; }, foot('Ask'))),
+  filter: e => { filter = e.dataset.id; render(); }, guest: e => guestCard(guest(e.dataset.id)), settings, boom: () => boom(8),
+  resetpin: e => { const g = guest(e.dataset.id); sure('Reset PIN?', `${esc(g.name)} is logged out everywhere. The next PIN used with that name becomes the new one, so tell them to log in right away.`, 'Reset PIN', () => send('host', {p_token:token, p_action:'resetpin', p_guest:g.id})); },
+  kick: e => { const g = guest(e.dataset.id); sure('Remove ' + esc(g.name) + '?', 'Their seat, votes and the things they added disappear for everyone.', 'Remove', () => send('host', {p_token:token, p_action:'remove', p_guest:g.id})); },
+  invite: () => DEMO ? toast('The invite link works once the site is live') : copy(location.origin + location.pathname + '#p=' + code, 'Invite link copied'),
+  copylist() { const n = needs(), L = ['New Year\'s Eve: who brings what', '']; for (const [t, c] of GROUPS) { L.push(t.toUpperCase()); for (const [k, [name, u]] of Object.entries(c)) { const left = Math.max(0, (n[k] || 0) - have(k)); for (const d of of('item').filter(d => d.data.cat === k)) L.push(`- ${d.data.what}${num(d.data.qty) ? ', ' + unit(num(d.data.qty), u) : ''}: ${guest(d.data.by)?.name || 'WHO?'}`); if (left) L.push(`- still missing: ${unit(left, u)} (${name.toLowerCase()})`); } L.push(''); } copy(L.join('\n').trim(), 'List copied'); }
+};
+async function copy(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); } catch { open('Copy this', `<textarea id="cp" rows="8" readonly>${esc(t)}</textarea>`, () => {}, foot('Done')); $('#cp').select(); } }
+
+document.addEventListener('click', e => {
+  if (e.target === $('#dlg')) return close();
+  const go = e.target.closest('[data-go]'); if (go) return $('#' + go.dataset.go).scrollIntoView();
+  const b = e.target.closest('[data-act]'); if (b && (loaded || b.dataset.act === 'boom')) A[b.dataset.act](b);
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('#scene [data-act]')) { e.preventDefault(); const b = e.target.closest('[data-act]'); if (loaded) A[b.dataset.act](b); } });
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === 'form') { const b = f.querySelector('.foot .btn'); if (b?.disabled) return; if (b) b.disabled = true; $('#err').textContent = '';
+    const r = await onSubmit(new FormData(f)); if (b) b.disabled = false;
+    if (r?.error || r?.msg) $('#err').textContent = r.msg || ERR[r.error] || 'That did not work. Try again.'; else if (b?.isConnected || !b) close(); return; }
+  const i = f.querySelector('input'), t = i.value.trim(); if (!t) return i.focus();
+  need(() => { i.value = ''; quick('put', {p_id:uid(), p_kind:'opt', p_data:{poll:f.dataset.poll, text:t}}); });
+});
+
+// ---------------------------------------------------------------- mood
+function note(t) { const n = $('#note'); if (n.textContent !== t) n.textContent = t; n.hidden = !t; }
+function toast(t) { const d = document.createElement('div'); d.textContent = t; const box = $('#dlg').open ? $('#dlg') : document.body; if ($('#toasts').parentNode !== box) box.append($('#toasts')); $('#toasts').append(d); setTimeout(() => d.remove(), 3800); }
+$('#dlg').addEventListener('close', () => { document.body.append($('#toasts')); });
+
+const cv = $('#sky'), cx = cv.getContext('2d'); let sparks = [], raf = 0;
+function boom(n) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  for (let k = 0; k < n; k++) setTimeout(() => { const x = innerWidth * (.15 + Math.random() * .7), y = innerHeight * (.12 + Math.random() * .4), c = COLORS[Math.random() * COLORS.length | 0];
+    for (let i = 0; i < 60; i++) { const a = Math.random() * 6.28, v = 1.5 + Math.random() * 5; sparks.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, l:1, c}); } raf ||= requestAnimationFrame(tick); }, k * 230);
+}
+function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height); sparks = sparks.filter(s => s.l > 0); cx.lineWidth = 3; cx.lineCap = 'round';
+  for (const s of sparks) { cx.globalAlpha = s.l; cx.strokeStyle = s.c; cx.beginPath(); cx.moveTo(s.x, s.y); s.x += s.vx; s.y += s.vy; s.vx *= .97; s.vy = s.vy * .97 + .06; s.l -= .014; cx.lineTo(s.x + s.vx, s.y + s.vy); cx.stroke(); }
+  raf = sparks.length ? requestAnimationFrame(tick) : (cx.clearRect(0, 0, cv.width, cv.height), 0);
+}
+let party = false;
+function clock() {
+  const s = Math.max(0, Math.floor((MIDNIGHT - Date.now()) / 1000)), v = [[s / 86400, 'days'], [s / 3600 % 24, 'hours'], [s / 60 % 60, 'minutes'], [s % 60, 'seconds']], el = $('#clock');
+  if (!s) { if (!party) { party = true; el.style.display = 'block'; el.innerHTML = '<div><b>Happy New Year</b></div>'; if (Date.now() - MIDNIGHT < 36e5) boom(20); } return; }
+  if (!el.children.length) el.innerHTML = v.map(x => `<div><b></b>${x[1]}</div>`).join('');
+  v.forEach((x, i) => { el.children[i].firstChild.textContent = String(Math.floor(x[0])).padStart(2, '0'); });
+}
+
+// ---------------------------------------------------------------- local preview (no database configured)
+function demoServer() {
+  const seed = () => { const G = (id, name, eats, drinks, more) => ({id, name, pin:'0000', host:id === 'g1', profile:{in:true, eats, drinks, ...more}}), I = (i, cat, what, qty, by) => ({id:'item-' + i, kind:'item', owner:by || 'g1', data:{cat, what, qty, by}}), O = (id, poll, text) => ({id, kind:'opt', owner:'g1', data:{poll, text}}), V = (g, poll, opt) => ({id:'v' + g + poll, kind:'vote', owner:g, data:{poll, opt}});
+    return {rev:1, settings:{}, sess:{}, guests:[G('g1', 'Milan', 'both', ['bubbles', 'beer'], {night:'sleep'}), G('g2', 'Sofie', 'raclette', ['wine', 'bubbles'], {night:'sleep'}), G('g3', 'Jonas', 'gourmet', ['beer']), G('g4', 'Amber', 'raclette', ['wine'], {veggie:true, diet:'nuts'}), G('g5', 'Wout', 'gourmet', [], {night:'bob'}), G('g6', 'Lotte', 'both', ['spirits', 'wine'])],
+    docs:[I(1, 'bubbles', 'Cava', 3, 'g1'), I(2, 'wine', 'Red wine', 3, 'g2'), I(3, 'beer', 'Crate of pils', 24, 'g3'), I(4, 'spirits', 'Gin', 1, 'g6'), I(5, 'grill', 'Raclette grill', 1, 'g1'), I(6, 'grill', 'Second grill', 1, null), I(7, 'potato', 'Baby potatoes', 2.5, 'g1'), I(8, 'cheese', 'Classic slices', 1, 'g4'), I(9, 'meat', 'Mini steaks', .75, 'g3'), I(10, 'other', 'Speaker and playlist', 1, 'g5'), I(11, 'other', 'Bags of ice', 3, null), I(12, 'soft', 'Cola and water', 6, 'g5'),
+      {id:'pa01', kind:'poll', owner:'g1', data:{q:'What\'s for dessert?'}}, O('oa01', 'pa01', 'Tiramisu'), O('oa02', 'pa01', 'Ice cream cake'), O('oa03', 'pa01', 'Chocolate mousse'), {id:'pb01', kind:'poll', owner:'g1', data:{q:'Which room is the party in?'}}, O('ob01', 'pb01', 'Living room'), O('ob02', 'pb01', 'Kitchen, near the drinks'),
+      V('g1', 'pa01', 'oa01'), V('g2', 'pa01', 'oa01'), V('g3', 'pa01', 'oa02'), V('g4', 'pa01', 'oa01'), V('g6', 'pb01', 'ob02')]}; };
+  let D; try { D = JSON.parse(store.get('nye:demo')) || seed(); } catch { D = seed(); }
+  const fail = error => ({error});
+  return async (fn, a) => {
+    const g = D.guests.find(x => x.id === D.sess[a.p_token]), d = D.docs.find(x => x.id === a.p_id), done = r => { D.rev++; store.set('nye:demo', JSON.stringify(D)); return r || {ok:true}; }, enterAs = id => { const t = uid(); D.sess[t] = id; return done({token:t, id}); }, named = () => D.guests.find(x => x.name.toLowerCase() === a.p_name.toLowerCase());
+    if (fn === 'pull') return a.p_since >= D.rev ? {rev:D.rev} : JSON.parse(JSON.stringify({rev:D.rev, settings:D.settings, guests:D.guests, docs:D.docs}));
+    if (fn === 'join' || fn === 'login') { if (!a.p_name) return fail('name'); if (!/^\d{4}$/.test(a.p_pin)) return fail('pin'); const x = named();
+      if (fn === 'login') return !x ? fail('noguest') : x.pin && x.pin !== a.p_pin ? fail('wrongpin') : (x.pin = a.p_pin, enterAs(x.id));
+      if (x) return fail('taken'); const id = uid(); D.guests.push({id, name:a.p_name, pin:a.p_pin, host:!D.guests.length, profile:a.p_profile}); return enterAs(id); }
+    if (!g) return fail('auth'); const mine = d && (g.host || d.owner === g.id);
+    if (fn === 'profile') { g.profile = a.p_profile; return done(); }
+    if (fn === 'put') { if (d) { if (!mine && d.data.by !== g.id) return fail('denied'); d.data = a.p_data; } else D.docs.push({id:a.p_id, kind:a.p_kind, owner:g.id, data:a.p_data}); return done(); }
+    if (fn === 'claim') { if (!d) return fail('gone'); if (a.p_on && d.data.by) return fail('claimed'); d.data.by = a.p_on ? g.id : null; return done(); }
+    if (fn === 'vote') { const id = 'v' + g.id + a.p_poll, v = D.docs.find(x => x.id === id); D.docs = D.docs.filter(x => x.id !== id); if (v?.data.opt !== a.p_opt) D.docs.push({id, kind:'vote', owner:g.id, data:{poll:a.p_poll, opt:a.p_opt}}); return done(); }
+    if (fn === 'del') { if (!d) return fail('gone'); if (!mine) return fail('denied'); D.docs = D.docs.filter(x => x !== d && x.data.poll !== d.id && x.data.opt !== d.id); return done(); }
+    if (!g.host) return fail('denied');
+    if (a.p_action === 'settings') D.settings = a.p_settings; if (a.p_action === 'resetpin') D.guests.find(x => x.id === a.p_guest).pin = null;
+    if (a.p_action === 'remove') { D.guests = D.guests.filter(x => x.id !== a.p_guest); D.docs = D.docs.filter(x => x.owner !== a.p_guest); D.docs.forEach(x => { if (x.data.by === a.p_guest) x.data.by = null; }); }
+    return done();
+  };
+}
+
+// ---------------------------------------------------------------- go
+clock(); setInterval(clock, 1000); render();
+if (!code) note('You need the invite link to join. Ask the host to send it again.');
+else { pull(); setInterval(() => { if (!document.hidden) pull(); }, DEMO ? 60000 : 3000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); }); }
+}
+</script>
+</body>
+</html>
